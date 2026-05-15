@@ -49,7 +49,7 @@ public final class S3CarvePackagerWriter implements CarvePackagerWriter {
                     PutObjectRequest.builder()
                             .bucket(bucket)
                             .key(objectKey)
-                            .contentType("application/onde.witness.v1")
+                            .contentType("application/carvetrace.witness.v1")
                             .build(),
                     RequestBody.fromBytes(owpBytes));
         } catch (RuntimeException e) {

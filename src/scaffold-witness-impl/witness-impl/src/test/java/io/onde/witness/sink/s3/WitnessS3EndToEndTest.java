@@ -14,9 +14,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.carvetrace.adapters.kafka.KafkaEventSource;
 import io.carvetrace.adapters.kafka.KafkaSourceConfig;
-import io.carvetrace.verify.OwpFile;
-import io.carvetrace.verify.OwpFileReader;
-import io.carvetrace.verify.OwpVerifier;
+import io.carvetrace.verify.CtpFile;
+import io.carvetrace.verify.CtpFileReader;
+import io.carvetrace.verify.CtpVerifier;
 import io.carvetrace.verify.VerificationReport;
 import io.onde.witness.core.OffsetCommittable;
 import io.onde.witness.core.ProofPipeline;
@@ -55,7 +55,7 @@ import software.amazon.awssdk.services.s3.model.S3Object;
 
 /**
  * End-to-end integration test: Kafka → ProofPipeline → S3CarvePackagerWriter → LocalStack S3 → download →
- * OwpVerifier.
+ * CtpVerifier.
  *
  * <p>This test lives in {@code witness-sink-s3} so the dependency footprint stays narrow: the full
  * YAML config loading path is already exercised by {@code WitnessEndToEndTest} in {@code
@@ -182,8 +182,8 @@ class WitnessS3EndToEndTest {
                             GetObjectRequest.builder().bucket(BUCKET).key(obj.key()).build())) {
                 Files.copy(stream, local);
             }
-            OwpFile parsed = OwpFileReader.read(local);
-            VerificationReport report = OwpVerifier.verify(parsed);
+            CtpFile parsed = CtpFileReader.read(local);
+            VerificationReport report = CtpVerifier.verify(parsed);
             assertThat(report.result())
                     .as("verification of %s", obj.key())
                     .isEqualTo(VerificationReport.Result.VERIFIED);
