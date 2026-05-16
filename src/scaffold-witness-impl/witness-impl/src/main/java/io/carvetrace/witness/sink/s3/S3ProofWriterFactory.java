@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -10,9 +10,9 @@
  */
 package io.carvetrace.witness.sink.s3;
 
-import io.onde.witness.core.OutputConfig;
-import io.onde.witness.core.CarvePackagerWriter;
-import io.onde.witness.core.CarvePackagerWriterFactory;
+import io.carvetrace.witness.core.OutputConfig;
+import io.carvetrace.witness.core.CarvePackagerWriter;
+import io.carvetrace.witness.core.CarvePackagerWriterFactory;
 import java.net.URI;
 import java.util.Map;
 import java.util.Objects;
@@ -24,7 +24,7 @@ import software.amazon.awssdk.services.s3.S3ClientBuilder;
 
 /**
  * SPI factory for S3 output. Registered via {@code
- * META-INF/services/io.onde.witness.core.CarvePackagerWriterFactory}; selected at runtime when the YAML
+ * META-INF/services/io.carvetrace.witness.core.CarvePackagerWriterFactory}; selected at runtime when the YAML
  * config carries {@code output.type: s3}.
  *
  * <p>Configuration accepts an optional {@code endpoint_override} field for S3-compatible services

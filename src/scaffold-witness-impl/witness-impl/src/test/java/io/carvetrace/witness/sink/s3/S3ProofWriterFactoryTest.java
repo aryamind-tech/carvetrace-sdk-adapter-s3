@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -13,8 +13,8 @@ package io.carvetrace.witness.sink.s3;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.onde.witness.core.OutputConfig;
-import io.onde.witness.core.CarvePackagerWriterFactory;
+import io.carvetrace.witness.core.OutputConfig;
+import io.carvetrace.witness.core.CarvePackagerWriterFactory;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -52,13 +52,13 @@ class S3CarvePackagerWriterFactoryTest {
     void parseFullConfigWithEndpointAndCredentials() {
         Map<String, Object> raw = new HashMap<>();
         raw.put("bucket", "audit");
-        raw.put("prefix", "onde-witness/2026/");
+        raw.put("prefix", "carvetrace-witness/2026/");
         raw.put("region", "us-east-1");
         raw.put("endpoint_override", "http://minio:9000");
         raw.put("access_key", "AKIA");
         raw.put("secret_key", "SHHH");
         var s3 = (S3CarvePackagerWriterFactory.S3OutputConfig) factory.parseConfig(raw);
-        assertThat(s3.prefix()).isEqualTo("onde-witness/2026/");
+        assertThat(s3.prefix()).isEqualTo("carvetrace-witness/2026/");
         assertThat(s3.endpointOverride()).isEqualTo("http://minio:9000");
         assertThat(s3.accessKey()).isEqualTo("AKIA");
         assertThat(s3.secretKey()).isEqualTo("SHHH");

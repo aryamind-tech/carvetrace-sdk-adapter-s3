@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -10,7 +10,7 @@
  */
 package io.carvetrace.witness.sink.s3;
 
-import io.onde.witness.core.CarvePackagerWriter;
+import io.carvetrace.witness.core.CarvePackagerWriter;
 import java.io.IOException;
 import java.util.Objects;
 import software.amazon.awssdk.core.sync.RequestBody;

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -18,11 +18,11 @@ import io.carvetrace.verify.CtpFile;
 import io.carvetrace.verify.CtpFileReader;
 import io.carvetrace.verify.CtpVerifier;
 import io.carvetrace.verify.VerificationReport;
-import io.onde.witness.core.OffsetCommittable;
-import io.onde.witness.core.ProofPipeline;
-import io.onde.witness.core.CarvePackagerWriter;
-import io.onde.witness.core.RotationPolicy;
-import io.onde.witness.core.WitnessIdentity;
+import io.carvetrace.witness.core.OffsetCommittable;
+import io.carvetrace.witness.core.ProofPipeline;
+import io.carvetrace.witness.core.CarvePackagerWriter;
+import io.carvetrace.witness.core.RotationPolicy;
+import io.carvetrace.witness.core.WitnessIdentity;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.KeyPair;
@@ -68,8 +68,8 @@ import software.amazon.awssdk.services.s3.model.S3Object;
 @Tag("integration")
 class WitnessS3EndToEndTest {
 
-    private static final String BUCKET = "test-onde-witness-e2e";
-    private static final String PREFIX = "onde-witness/2026/05/";
+    private static final String BUCKET = "test-carvetrace-witness-e2e";
+    private static final String PREFIX = "carvetrace-witness/2026/05/";
 
     private static KafkaContainer kafka;
     private static LocalStackContainer localstack;

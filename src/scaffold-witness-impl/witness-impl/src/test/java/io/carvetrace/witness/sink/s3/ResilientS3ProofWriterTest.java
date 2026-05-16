@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -19,10 +19,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import io.onde.witness.core.CarvePackagerWriter;
-import io.onde.witness.core.resilience.ResilienceConfig;
-import io.onde.witness.core.resilience.ResilientCarvePackagerWriter;
-import io.onde.witness.core.resilience.WitnessMetrics;
+import io.carvetrace.witness.core.CarvePackagerWriter;
+import io.carvetrace.witness.core.resilience.ResilienceConfig;
+import io.carvetrace.witness.core.resilience.ResilientCarvePackagerWriter;
+import io.carvetrace.witness.core.resilience.WitnessMetrics;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.concurrent.ConcurrentHashMap;
@@ -71,8 +71,8 @@ class ResilientS3CarvePackagerWriterTest {
         }
 
         verify(mockClient, times(3)).putObject(any(PutObjectRequest.class), any(RequestBody.class));
-        assertThat(metrics.count("onde_witness_s3_write_retries_total")).isEqualTo(2);
-        assertThat(metrics.count("onde_witness_s3_write_failures_total")).isZero();
+        assertThat(metrics.count("carvetrace_witness_s3_write_retries_total")).isEqualTo(2);
+        assertThat(metrics.count("carvetrace_witness_s3_write_failures_total")).isZero();
     }
 
     @Test
@@ -96,8 +96,8 @@ class ResilientS3CarvePackagerWriterTest {
             // close() can also raise IOException — fine for this test.
         }
         verify(mockClient, times(1)).putObject(any(PutObjectRequest.class), any(RequestBody.class));
-        assertThat(metrics.count("onde_witness_s3_write_failures_total")).isEqualTo(1);
-        assertThat(metrics.count("onde_witness_s3_write_retries_total")).isZero();
+        assertThat(metrics.count("carvetrace_witness_s3_write_failures_total")).isEqualTo(1);
+        assertThat(metrics.count("carvetrace_witness_s3_write_retries_total")).isZero();
     }
 
     @Test
@@ -131,8 +131,8 @@ class ResilientS3CarvePackagerWriterTest {
         }
         verify(mockClient, atLeast(3))
                 .putObject(any(PutObjectRequest.class), any(RequestBody.class));
-        assertThat(metrics.count("onde_witness_s3_write_retries_total")).isEqualTo(2);
-        assertThat(metrics.count("onde_witness_s3_write_failures_total")).isEqualTo(1);
+        assertThat(metrics.count("carvetrace_witness_s3_write_retries_total")).isEqualTo(2);
+        assertThat(metrics.count("carvetrace_witness_s3_write_failures_total")).isEqualTo(1);
     }
 
     private static ResilienceConfig.RetryPolicy fastPolicy(int maxAttempts) {

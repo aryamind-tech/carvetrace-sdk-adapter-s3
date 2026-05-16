@@ -7,16 +7,16 @@
 
     <parent>
         <groupId>io.carvetrace</groupId>
-        <artifactId>onde-witness-parent</artifactId>
+        <artifactId>carvetrace-witness-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>witness-sink-s3</artifactId>
     <packaging>jar</packaging>
 
-    <name>Onde Witness :: Sink :: S3</name>
+    <name>Carvetrace Witness :: Sink :: S3</name>
     <description>
-        S3 / S3-compatible output destination for Onde Witness. Brings the
+        S3 / S3-compatible output destination for Carvetrace Witness. Brings the
         AWS SDK v2 as a runtime dependency. Bundled into every Witness
         Docker flavor; selected at runtime when the YAML config carries
         {@code output.type: s3}.
@@ -89,7 +89,7 @@
         <dependency>
             <groupId>io.carvetrace.adapters</groupId>
             <artifactId>adapters-kafka-bridge</artifactId>
-            <version>${onde.adapters.version}</version>
+            <version>${carvetrace.adapters.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>

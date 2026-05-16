@@ -1,2 +1,2 @@
 # ProofWriterFactory implementation in witness-sink-s3.
-io.onde.witness.sink.s3.S3ProofWriterFactory
+io.carvetrace.witness.sink.s3.S3ProofWriterFactory

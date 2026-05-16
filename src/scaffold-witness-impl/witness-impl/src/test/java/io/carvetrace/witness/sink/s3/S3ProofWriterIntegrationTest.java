@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2026 Aryamind SARL. All rights reserved.
  *
- * This file is part of Onde commercial software.
+ * This file is part of Carvetrace commercial software.
  * Use is governed by the proprietary license at the repository root
  * (see LICENSE file). Commercial license terms apply.
  *
@@ -13,7 +13,7 @@ package io.carvetrace.witness.sink.s3;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.onde.witness.core.CarvePackagerWriter;
+import io.carvetrace.witness.core.CarvePackagerWriter;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -41,7 +41,7 @@ import software.amazon.awssdk.services.s3.model.NoSuchBucketException;
 @Tag("integration")
 class S3CarvePackagerWriterIntegrationTest {
 
-    private static final String BUCKET = "test-onde-witness";
+    private static final String BUCKET = "test-carvetrace-witness";
     private static LocalStackContainer localstack;
     private static S3Client adminClient;
 
@@ -78,7 +78,7 @@ class S3CarvePackagerWriterIntegrationTest {
     @Test
     void writeAndDownloadRoundTrip() throws Exception {
         try (CarvePackagerWriter writer = newWriter("round-trip/")) {
-            writer.write("file-1.ctp", "hello-onde".getBytes());
+            writer.write("file-1.ctp", "hello-carvetrace".getBytes());
         }
 
         var listed =
@@ -94,7 +94,7 @@ class S3CarvePackagerWriterIntegrationTest {
         try (var stream =
                 adminClient.getObject(GetObjectRequest.builder().bucket(BUCKET).key(key).build())) {
             byte[] downloaded = stream.readAllBytes();
-            assertThat(downloaded).isEqualTo("hello-onde".getBytes());
+            assertThat(downloaded).isEqualTo("hello-carvetrace".getBytes());
         }
     }
 
