@@ -8,9 +8,9 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.adapters.s3;
+package com.carvetrace.adapters.s3;
 
-import io.carvetrace.adapters.core.CarvetraceConnector;
+import com.carvetrace.adapters.core.CarvetraceConnector;
 
 /**
  * Sink that uploads closed Carvetrace Chronicle Queue segments to S3 per the T20 protocol: on {@code

@@ -8,7 +8,7 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.witness.sink.s3;
+package com.carvetrace.witness.sink.s3;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -19,10 +19,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import io.carvetrace.witness.core.CarvePackagerWriter;
-import io.carvetrace.witness.core.resilience.ResilienceConfig;
-import io.carvetrace.witness.core.resilience.ResilientCarvePackagerWriter;
-import io.carvetrace.witness.core.resilience.WitnessMetrics;
+import com.carvetrace.witness.core.CarvePackagerWriter;
+import com.carvetrace.witness.core.resilience.ResilienceConfig;
+import com.carvetrace.witness.core.resilience.ResilientCarvePackagerWriter;
+import com.carvetrace.witness.core.resilience.WitnessMetrics;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.concurrent.ConcurrentHashMap;

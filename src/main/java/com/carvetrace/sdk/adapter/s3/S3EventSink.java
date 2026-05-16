@@ -2,10 +2,10 @@
  * Copyright (c) 2026 Aryamind SARL
  * Licensed under the Apache License, Version 2.0
  */
-package io.carvetrace.sdk.adapter.s3;
+package com.carvetrace.sdk.adapter.s3;
 
-import io.carvetrace.protocol.event.CarveEvent;
-import io.carvetrace.sdk.adapter.EventSink;
+import com.carvetrace.protocol.event.CarveEvent;
+import com.carvetrace.sdk.adapter.EventSink;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
@@ -77,11 +77,11 @@ public final class S3EventSink implements EventSink {
     @Override public boolean supportsDelete() { return deleteSupported; }
 
     @Override
-    public void delete(List<io.carvetrace.protocol.event.EventHash> hashes) {
+    public void delete(List<com.carvetrace.protocol.event.EventHash> hashes) {
         if (!deleteSupported) {
             throw new UnsupportedOperationException(sinkId + " constructed with delete disabled");
         }
-        for (io.carvetrace.protocol.event.EventHash h : hashes) {
+        for (com.carvetrace.protocol.event.EventHash h : hashes) {
             String hashHex = HexFormat.of().formatHex(h.toByteArray());
             String key = prefix + hashHex.substring(0, 2) + "/" + hashHex;
             s3.deleteObject(DeleteObjectRequest.builder()

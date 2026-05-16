@@ -8,9 +8,9 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.witness.sink.s3;
+package com.carvetrace.witness.sink.s3;
 
-import io.carvetrace.witness.core.CarvePackagerWriter;
+import com.carvetrace.witness.core.CarvePackagerWriter;
 import java.io.IOException;
 import java.util.Objects;
 import software.amazon.awssdk.core.sync.RequestBody;

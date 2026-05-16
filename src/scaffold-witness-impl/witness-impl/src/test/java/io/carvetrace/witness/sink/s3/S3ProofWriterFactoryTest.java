@@ -8,13 +8,13 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.witness.sink.s3;
+package com.carvetrace.witness.sink.s3;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.carvetrace.witness.core.OutputConfig;
-import io.carvetrace.witness.core.CarvePackagerWriterFactory;
+import com.carvetrace.witness.core.OutputConfig;
+import com.carvetrace.witness.core.CarvePackagerWriterFactory;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

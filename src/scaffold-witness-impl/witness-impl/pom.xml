@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.carvetrace</groupId>
+        <groupId>com.carvetrace</groupId>
         <artifactId>carvetrace-witness-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
     </parent>
@@ -31,7 +31,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>io.carvetrace</groupId>
+            <groupId>com.carvetrace</groupId>
             <artifactId>witness-core</artifactId>
             <version>${project.version}</version>
         </dependency>
@@ -87,7 +87,7 @@
              (already on the compile path); the S3 sink is the unit
              under test. -->
         <dependency>
-            <groupId>io.carvetrace.adapters</groupId>
+            <groupId>com.carvetrace.adapters</groupId>
             <artifactId>adapters-kafka-bridge</artifactId>
             <version>${carvetrace.adapters.version}</version>
             <scope>test</scope>

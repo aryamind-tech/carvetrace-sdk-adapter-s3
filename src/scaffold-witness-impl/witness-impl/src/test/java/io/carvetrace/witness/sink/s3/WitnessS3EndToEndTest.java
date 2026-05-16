@@ -8,21 +8,21 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.witness.sink.s3;
+package com.carvetrace.witness.sink.s3;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.carvetrace.adapters.kafka.KafkaEventSource;
-import io.carvetrace.adapters.kafka.KafkaSourceConfig;
-import io.carvetrace.verify.CtpFile;
-import io.carvetrace.verify.CtpFileReader;
-import io.carvetrace.verify.CtpVerifier;
-import io.carvetrace.verify.VerificationReport;
-import io.carvetrace.witness.core.OffsetCommittable;
-import io.carvetrace.witness.core.ProofPipeline;
-import io.carvetrace.witness.core.CarvePackagerWriter;
-import io.carvetrace.witness.core.RotationPolicy;
-import io.carvetrace.witness.core.WitnessIdentity;
+import com.carvetrace.adapters.kafka.KafkaEventSource;
+import com.carvetrace.adapters.kafka.KafkaSourceConfig;
+import com.carvetrace.verify.CtpFile;
+import com.carvetrace.verify.CtpFileReader;
+import com.carvetrace.verify.CtpVerifier;
+import com.carvetrace.verify.VerificationReport;
+import com.carvetrace.witness.core.OffsetCommittable;
+import com.carvetrace.witness.core.ProofPipeline;
+import com.carvetrace.witness.core.CarvePackagerWriter;
+import com.carvetrace.witness.core.RotationPolicy;
+import com.carvetrace.witness.core.WitnessIdentity;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.KeyPair;

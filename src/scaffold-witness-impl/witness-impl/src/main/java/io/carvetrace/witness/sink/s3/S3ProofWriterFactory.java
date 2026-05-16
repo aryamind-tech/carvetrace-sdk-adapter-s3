@@ -8,11 +8,11 @@
  * Unauthorized copying, distribution, modification, or use of this
  * file, via any medium, is strictly prohibited.
  */
-package io.carvetrace.witness.sink.s3;
+package com.carvetrace.witness.sink.s3;
 
-import io.carvetrace.witness.core.OutputConfig;
-import io.carvetrace.witness.core.CarvePackagerWriter;
-import io.carvetrace.witness.core.CarvePackagerWriterFactory;
+import com.carvetrace.witness.core.OutputConfig;
+import com.carvetrace.witness.core.CarvePackagerWriter;
+import com.carvetrace.witness.core.CarvePackagerWriterFactory;
 import java.net.URI;
 import java.util.Map;
 import java.util.Objects;
@@ -24,7 +24,7 @@ import software.amazon.awssdk.services.s3.S3ClientBuilder;
 
 /**
  * SPI factory for S3 output. Registered via {@code
- * META-INF/services/io.carvetrace.witness.core.CarvePackagerWriterFactory}; selected at runtime when the YAML
+ * META-INF/services/com.carvetrace.witness.core.CarvePackagerWriterFactory}; selected at runtime when the YAML
  * config carries {@code output.type: s3}.
  *
  * <p>Configuration accepts an optional {@code endpoint_override} field for S3-compatible services
