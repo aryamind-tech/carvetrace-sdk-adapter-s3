@@ -12,7 +12,7 @@
 
     <name>CarveTrace SDK :: Adapter — S3</name>
     <description>
-        S3 adapter for CarveTrace. Implements the carvetrace-sdk-java-core
+        S3 adapter for CarveTrace. Implements the carvetrace-sdk-java
         EventSource / EventSink SPI. Apache 2.0.
     </description>
 
@@ -25,7 +25,7 @@
     <dependencies>
         <dependency>
             <groupId>com.carvetrace</groupId>
-            <artifactId>carvetrace-sdk-java-core</artifactId>
+            <artifactId>carvetrace-sdk-java</artifactId>
             <version>${carvetrace.version}</version>
         </dependency>
         <dependency>
